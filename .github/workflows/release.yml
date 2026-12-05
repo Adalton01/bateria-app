@@ -1,0 +1,116 @@
+name: Build and publish signed APK
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tagged source and history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Validate tag and signing secrets
+        id: release
+        shell: bash
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+
+          for name in RELEASE_KEYSTORE_BASE64 RELEASE_STORE_PASSWORD RELEASE_KEY_ALIAS RELEASE_KEY_PASSWORD; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Required repository secret is missing: $name"
+              exit 1
+            fi
+          done
+
+          version="${GITHUB_REF_NAME#v}"
+          if [[ ! "$version" =~ ^(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})$ ]]; then
+            echo "::error::Tag must use vMAJOR.MINOR.PATCH with each component from 0 to 999."
+            exit 1
+          fi
+
+          IFS=. read -r major minor patch <<< "$version"
+          version_code=$((major * 1000000 + minor * 1000 + patch))
+          if (( version_code < 1 )); then
+            echo "::error::The tag must produce a positive Android versionCode."
+            exit 1
+          fi
+
+          highest_existing_code=0
+          while IFS= read -r existing_tag; do
+            [[ "$existing_tag" == "$GITHUB_REF_NAME" ]] && continue
+            existing_version="${existing_tag#v}"
+            if [[ "$existing_version" =~ ^(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})$ ]]; then
+              IFS=. read -r existing_major existing_minor existing_patch <<< "$existing_version"
+              existing_code=$((existing_major * 1000000 + existing_minor * 1000 + existing_patch))
+              if (( existing_code > highest_existing_code )); then
+                highest_existing_code=$existing_code
+              fi
+            fi
+          done < <(git tag --list "v*")
+
+          if (( version_code <= highest_existing_code )); then
+            echo "::error::versionCode must be greater than every existing semantic version tag."
+            exit 1
+          fi
+
+          keystore_path="$RUNNER_TEMP/release-signing.jks"
+          printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 --decode > "$keystore_path"
+          if [[ ! -s "$keystore_path" ]]; then
+            echo "::error::The decoded release keystore is empty."
+            exit 1
+          fi
+
+          echo "version_name=$version" >> "$GITHUB_OUTPUT"
+          echo "version_code=$version_code" >> "$GITHUB_OUTPUT"
+          echo "keystore_path=$keystore_path" >> "$GITHUB_OUTPUT"
+
+      - name: Build signed Release APK
+        env:
+          RELEASE_KEYSTORE_PATH: ${{ steps.release.outputs.keystore_path }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          bash ./gradlew --no-daemon :app:assembleRelease \
+            -PappVersionName="${{ steps.release.outputs.version_name }}" \
+            -PappVersionCode="${{ steps.release.outputs.version_code }}"
+
+      - name: Verify signature and prepare asset
+        run: |
+          set -euo pipefail
+          apk="app/build/outputs/apk/release/app-release.apk"
+          test -s "$apk"
+          apksigner_path="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -n "$apksigner_path"
+          "$apksigner_path" verify --verbose --print-certs "$apk"
+          cp "$apk" "$RUNNER_TEMP/bateria-app.apk"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/bateria-app.apk" \
+            --title "Aviso de Bateria ${{ steps.release.outputs.version_name }}" \
+            --generate-notes

@@ -1,0 +1,8 @@
+AVD API 37 battery simulation; not a physical-device test.
+Sequence: baseline unplugged 50%, connect, disconnect, 20%, 19%, reconnect, 100% full.
+
+12-02 19:57:00.415  9966  9966 I BatteryMonitorService: Emitindo alerta CONNECTED com 2 repetição(ões), bateria=50%, conectado=true.
+12-02 19:57:02.722  9966  9966 I BatteryMonitorService: Emitindo alerta DISCONNECTED com 2 repetição(ões), bateria=50%, conectado=false.
+12-02 19:57:04.668  9966  9966 I BatteryMonitorService: Emitindo alerta LOW_BATTERY com 1 repetição(ões), bateria=20%, conectado=false.
+12-02 19:57:09.436  9966  9966 I BatteryMonitorService: Emitindo alerta CONNECTED com 2 repetição(ões), bateria=19%, conectado=true.
+12-02 19:57:12.280  9966  9966 I BatteryMonitorService: Emitindo alerta FULL_BATTERY com 1 repetição(ões), bateria=100%, conectado=true.

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="paletteBackground" format="color" />
+    <attr name="paletteSurface" format="color" />
+    <attr name="palettePrimary" format="color" />
+    <attr name="paletteOnPrimary" format="color" />
+    <attr name="paletteTextPrimary" format="color" />
+    <attr name="paletteTextSecondary" format="color" />
+    <attr name="paletteTrack" format="color" />
+</resources>

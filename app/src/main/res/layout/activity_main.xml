@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/mainScrollView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="?attr/paletteTextPrimary"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/app_subtitle"
+            android:textColor="?attr/paletteTextSecondary"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_surface"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/current_battery"
+                android:textColor="?attr/paletteTextSecondary"
+                android:textSize="14sp" />
+
+            <FrameLayout
+                android:layout_width="156dp"
+                android:layout_height="156dp"
+                android:layout_marginTop="12dp">
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/batteryProgress"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:max="100"
+                    android:progress="0"
+                    app:indicatorColor="?attr/palettePrimary"
+                    app:indicatorSize="140dp"
+                    app:trackColor="?attr/paletteTrack"
+                    app:trackThickness="12dp" />
+
+                <TextView
+                    android:id="@+id/batteryPercentage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="@string/battery_unknown_short"
+                    android:textColor="?attr/paletteTextPrimary"
+                    android:textSize="34sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/chargingStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="@string/charging_unknown"
+                android:textColor="?attr/paletteTextSecondary"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/temperatureValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/temperature_unavailable"
+                android:textColor="?attr/paletteTextPrimary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/voltageValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/voltage_unavailable"
+                android:textColor="?attr/paletteTextPrimary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/technologyValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/technology_unavailable"
+                android:textColor="?attr/paletteTextPrimary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/lastUpdatedValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/battery_update_unknown"
+                android:textColor="?attr/paletteTextSecondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/settings_heading"
+            android:textColor="?attr/paletteTextPrimary"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/notificationNotice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_surface"
+            android:padding="14dp"
+            android:text="@string/notification_permission_explanation"
+            android:textColor="?attr/paletteTextSecondary"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/monitoringSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_surface"
+            android:minHeight="64dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            app:thumbTint="@color/switch_thumb_tint"
+            app:trackTint="@color/switch_track_tint"
+            android:text="@string/monitoring_active"
+            android:textColor="?attr/paletteTextPrimary"
+            android:textSize="17sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/alerts_heading"
+            android:textColor="?attr/paletteTextPrimary"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:text="@string/alerts_subtitle"
+            android:textColor="?attr/paletteTextSecondary"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_surface"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/low_threshold"
+                    android:textColor="?attr/paletteTextPrimary"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/lowThresholdValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/initial_threshold_value"
+                    android:textColor="?attr/palettePrimary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <SeekBar
+                android:id="@+id/lowThreshold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:contentDescription="@string/low_threshold_accessibility"
+                android:max="90"
+                android:progress="15"
+                android:progressBackgroundTint="?attr/paletteTrack"
+                android:progressTint="?attr/palettePrimary"
+                android:thumbTint="?attr/paletteTextPrimary" />
+        </LinearLayout>
+
+        <include
+            android:id="@+id/connectedRow"
+            layout="@layout/repetition_row" />
+
+        <include
+            android:id="@+id/disconnectedRow"
+            layout="@layout/repetition_row" />
+
+        <include
+            android:id="@+id/lowRow"
+            layout="@layout/repetition_row" />
+
+        <include
+            android:id="@+id/fullRow"
+            layout="@layout/repetition_row" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_surface"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/repeat_interval"
+                android:textColor="?attr/paletteTextPrimary"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/repeatIntervalValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="?attr/palettePrimary"
+                android:textSize="14sp" />
+
+            <SeekBar
+                android:id="@+id/repeatInterval"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/interval_accessibility"
+                android:max="29"
+                android:progress="4"
+                android:progressBackgroundTint="?attr/paletteTrack"
+                android:progressTint="?attr/palettePrimary"
+                android:thumbTint="?attr/paletteTextPrimary" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/appearance_title"
+            android:textColor="?attr/paletteTextPrimary"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:text="@string/appearance_subtitle"
+            android:textColor="?attr/paletteTextSecondary"
+            android:textSize="14sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/appearanceButton"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="?attr/paletteTextPrimary" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/informationButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/information_center"
+            android:textColor="?attr/paletteOnPrimary" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/updates_heading"
+            android:textColor="?attr/paletteTextPrimary"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/checkUpdatesButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/check_updates"
+            android:textColor="?attr/paletteOnPrimary" />
+
+        <TextView
+            android:id="@+id/appVersion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:textColor="?attr/paletteTextSecondary"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,4 @@
+--------- beginning of main
+12-02 19:36:19.841  4765  5262 E BatteryMonitorService: Alertas por voz indisponíveis: Inicialização do TextToSpeech falhou (status -1).
+12-02 19:47:27.648  8654  8654 I BatteryMonitorService: Emitindo alerta LOW_BATTERY com 1 repetição(ões).
+12-02 19:47:30.093  8654  8654 I BatteryMonitorService: Emitindo alerta FULL_BATTERY com 1 repetição(ões).

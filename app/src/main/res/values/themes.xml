@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AvisoDeBateria" parent="Theme.AvisoDeBateria.GraphiteBlue" />
+    <style name="Theme.AvisoDeBateria.GraphiteBlue" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/palette_graphite_primary</item>
+        <item name="colorOnPrimary">@color/palette_graphite_on_primary</item>
+        <item name="colorSecondary">@color/palette_graphite_primary</item>
+        <item name="colorSurface">@color/palette_graphite_surface</item>
+        <item name="colorOnSurface">@color/palette_graphite_text</item>
+        <item name="paletteBackground">@color/palette_graphite_background</item>
+        <item name="paletteSurface">@color/palette_graphite_surface</item>
+        <item name="palettePrimary">@color/palette_graphite_primary</item>
+        <item name="paletteOnPrimary">@color/palette_graphite_on_primary</item>
+        <item name="paletteTextPrimary">@color/palette_graphite_text</item>
+        <item name="paletteTextSecondary">@color/palette_graphite_secondary</item>
+        <item name="paletteTrack">@color/palette_graphite_track</item>
+        <item name="colorError">@color/alert_error</item>
+        <item name="colorControlActivated">@color/palette_graphite_primary</item>
+        <item name="android:colorAccent">@color/palette_graphite_primary</item>
+        <item name="android:windowBackground">?attr/paletteBackground</item>
+        <item name="android:statusBarColor">?attr/paletteBackground</item>
+        <item name="android:navigationBarColor">?attr/paletteBackground</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Theme.AvisoDeBateria.Forest" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/palette_forest_primary</item>
+        <item name="colorOnPrimary">@color/palette_forest_on_primary</item>
+        <item name="colorSecondary">@color/palette_forest_primary</item>
+        <item name="colorSurface">@color/palette_forest_surface</item>
+        <item name="colorOnSurface">@color/palette_forest_text</item>
+        <item name="paletteBackground">@color/palette_forest_background</item>
+        <item name="paletteSurface">@color/palette_forest_surface</item>
+        <item name="palettePrimary">@color/palette_forest_primary</item>
+        <item name="paletteOnPrimary">@color/palette_forest_on_primary</item>
+        <item name="paletteTextPrimary">@color/palette_forest_text</item>
+        <item name="paletteTextSecondary">@color/palette_forest_secondary</item>
+        <item name="paletteTrack">@color/palette_forest_track</item>
+        <item name="colorError">@color/alert_error</item>
+        <item name="colorControlActivated">@color/palette_forest_primary</item>
+        <item name="android:colorAccent">@color/palette_forest_primary</item>
+        <item name="android:windowBackground">?attr/paletteBackground</item>
+        <item name="android:statusBarColor">?attr/paletteBackground</item>
+        <item name="android:navigationBarColor">?attr/paletteBackground</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Theme.AvisoDeBateria.Ocean" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/palette_ocean_primary</item>
+        <item name="colorOnPrimary">@color/palette_ocean_on_primary</item>
+        <item name="colorSecondary">@color/palette_ocean_primary</item>
+        <item name="colorSurface">@color/palette_ocean_surface</item>
+        <item name="colorOnSurface">@color/palette_ocean_text</item>
+        <item name="paletteBackground">@color/palette_ocean_background</item>
+        <item name="paletteSurface">@color/palette_ocean_surface</item>
+        <item name="palettePrimary">@color/palette_ocean_primary</item>
+        <item name="paletteOnPrimary">@color/palette_ocean_on_primary</item>
+        <item name="paletteTextPrimary">@color/palette_ocean_text</item>
+        <item name="paletteTextSecondary">@color/palette_ocean_secondary</item>
+        <item name="paletteTrack">@color/palette_ocean_track</item>
+        <item name="colorError">@color/alert_error</item>
+        <item name="colorControlActivated">@color/palette_ocean_primary</item>
+        <item name="android:colorAccent">@color/palette_ocean_primary</item>
+        <item name="android:windowBackground">?attr/paletteBackground</item>
+        <item name="android:statusBarColor">?attr/paletteBackground</item>
+        <item name="android:navigationBarColor">?attr/paletteBackground</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Theme.AvisoDeBateria.Purple" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/palette_purple_primary</item>
+        <item name="colorOnPrimary">@color/palette_purple_on_primary</item>
+        <item name="colorSecondary">@color/palette_purple_primary</item>
+        <item name="colorSurface">@color/palette_purple_surface</item>
+        <item name="colorOnSurface">@color/palette_purple_text</item>
+        <item name="paletteBackground">@color/palette_purple_background</item>
+        <item name="paletteSurface">@color/palette_purple_surface</item>
+        <item name="palettePrimary">@color/palette_purple_primary</item>
+        <item name="paletteOnPrimary">@color/palette_purple_on_primary</item>
+        <item name="paletteTextPrimary">@color/palette_purple_text</item>
+        <item name="paletteTextSecondary">@color/palette_purple_secondary</item>
+        <item name="paletteTrack">@color/palette_purple_track</item>
+        <item name="colorError">@color/alert_error</item>
+        <item name="colorControlActivated">@color/palette_purple_primary</item>
+        <item name="android:colorAccent">@color/palette_purple_primary</item>
+        <item name="android:windowBackground">?attr/paletteBackground</item>
+        <item name="android:statusBarColor">?attr/paletteBackground</item>
+        <item name="android:navigationBarColor">?attr/paletteBackground</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Theme.AvisoDeBateria.Amber" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/palette_amber_primary</item>
+        <item name="colorOnPrimary">@color/palette_amber_on_primary</item>
+        <item name="colorSecondary">@color/palette_amber_primary</item>
+        <item name="colorSurface">@color/palette_amber_surface</item>
+        <item name="colorOnSurface">@color/palette_amber_text</item>
+        <item name="paletteBackground">@color/palette_amber_background</item>
+        <item name="paletteSurface">@color/palette_amber_surface</item>
+        <item name="palettePrimary">@color/palette_amber_primary</item>
+        <item name="paletteOnPrimary">@color/palette_amber_on_primary</item>
+        <item name="paletteTextPrimary">@color/palette_amber_text</item>
+        <item name="paletteTextSecondary">@color/palette_amber_secondary</item>
+        <item name="paletteTrack">@color/palette_amber_track</item>
+        <item name="colorError">@color/alert_error</item>
+        <item name="colorControlActivated">@color/palette_amber_primary</item>
+        <item name="android:colorAccent">@color/palette_amber_primary</item>
+        <item name="android:windowBackground">?attr/paletteBackground</item>
+        <item name="android:statusBarColor">?attr/paletteBackground</item>
+        <item name="android:navigationBarColor">?attr/paletteBackground</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Theme.AvisoDeBateria.Light" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/palette_light_primary</item>
+        <item name="colorOnPrimary">@color/palette_light_on_primary</item>
+        <item name="colorSecondary">@color/palette_light_primary</item>
+        <item name="colorSurface">@color/palette_light_surface</item>
+        <item name="colorOnSurface">@color/palette_light_text</item>
+        <item name="paletteBackground">@color/palette_light_background</item>
+        <item name="paletteSurface">@color/palette_light_surface</item>
+        <item name="palettePrimary">@color/palette_light_primary</item>
+        <item name="paletteOnPrimary">@color/palette_light_on_primary</item>
+        <item name="paletteTextPrimary">@color/palette_light_text</item>
+        <item name="paletteTextSecondary">@color/palette_light_secondary</item>
+        <item name="paletteTrack">@color/palette_light_track</item>
+        <item name="colorError">@color/alert_error</item>
+        <item name="colorControlActivated">@color/palette_light_primary</item>
+        <item name="android:colorAccent">@color/palette_light_primary</item>
+        <item name="android:windowBackground">?attr/paletteBackground</item>
+        <item name="android:statusBarColor">?attr/paletteBackground</item>
+        <item name="android:navigationBarColor">?attr/paletteBackground</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

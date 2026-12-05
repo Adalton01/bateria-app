@@ -1,0 +1,19 @@
+Reteste de BOOT_COMPLETED no emulador Medium_Phone_API_37.0; não é teste em telefone físico.
+Data observada nos logs do AVD: 2026-12-02.
+
+Procedimento:
+1. Instalar o build Debug e abrir o app uma vez; o serviço foi confirmado em foreground.
+2. Reiniciar o AVD usando adb reboot.
+3. Aguardar sys.boot_completed=1 e verificar o histórico do receiver e os serviços.
+
+Resultado:
+- O receiver de manifesto br.com.adalton.aviso.bateria.BootReceiver foi entregue pelo sistema após o boot.
+- A entrega ocorreu com atraso: o histórico do AVD mostrou DELIVERED scheduled +1m15s252ms, seguido de terminal +549ms.
+- BatteryMonitorService iniciou a partir de BOOT_COMPLETED; dumpsys mostrou startForegroundCount=1, isForeground=true, foregroundId=1001 e notificação no canal battery_monitor com flags ongoing/no-clear.
+- A permissão RECEIVE_BOOT_COMPLETED estava concedida.
+- O receiver permanece exported=false; a documentação Android informa que receivers não exportados ainda recebem mensagens enviadas pelo sistema.
+- Enviar BOOT_COMPLETED manualmente com am broadcast foi negado por ser broadcast protegido; essa tentativa não foi considerada falha do app.
+
+Limites:
+- O resultado valida o fluxo no AVD API 37, não reinicialização física nem comportamento de fabricantes.
+- O AVD apresentou um diálogo “System UI isn't responding” após o reboot. O teste instrumentado já havia passado; a inspeção visual posterior ficou inconclusiva.

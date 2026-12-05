@@ -1,0 +1,36 @@
+# Gradle e Kotlin
+.gradle/
+.kotlin/
+**/build/
+
+# Android Studio e configurações locais
+.idea/
+.vscode/
+local.properties
+*.iml
+desktop.ini
+
+# Arquivos de compilação e distribuição
+*.apk
+*.aab
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Assinaturas e credenciais
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+key.properties
+keystore.properties
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Clone temporário do repositório
+/bateria-app/
