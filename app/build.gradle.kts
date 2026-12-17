@@ -3,8 +3,8 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-val appVersionName = providers.gradleProperty("appVersionName").orElse("1.1.0").get()
-val appVersionCode = providers.gradleProperty("appVersionCode").orElse("1001000").get().toInt()
+val appVersionName = providers.gradleProperty("appVersionName").orElse("1.2.0").get()
+val appVersionCode = providers.gradleProperty("appVersionCode").orElse("1002000").get().toInt()
 val releaseStoreFile = providers.environmentVariable("RELEASE_KEYSTORE_PATH").orNull
 val releaseStorePassword = providers.environmentVariable("RELEASE_STORE_PASSWORD").orNull
 val releaseKeyAlias = providers.environmentVariable("RELEASE_KEY_ALIAS").orNull

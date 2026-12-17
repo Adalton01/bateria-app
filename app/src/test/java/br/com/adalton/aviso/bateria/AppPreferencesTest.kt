@@ -111,4 +111,32 @@ class AppPreferencesTest {
         assertEquals(4, updated.repetitionsFor(AlertType.LOW_BATTERY))
         assertEquals(1, updated.repetitionsFor(AlertType.FULL_BATTERY))
     }
+
+    @Test
+    fun `cache cleanup does not erase persisted settings`() {
+        preferences.save(AppSettings(
+            monitoringEnabled = true,
+            lowBatteryThreshold = 27,
+            repeatIntervalSeconds = 9
+        ))
+        val cacheFile = java.io.File(ApplicationProvider.getApplicationContext<Context>().cacheDir, "temporary.tmp")
+        cacheFile.writeText("temporary")
+        ApplicationProvider.getApplicationContext<Context>().cacheDir.deleteRecursively()
+
+        val loaded = preferences.load()
+        assertEquals(27, loaded.lowBatteryThreshold)
+        assertEquals(9, loaded.repeatIntervalSeconds)
+        assertEquals(true, loaded.monitoringEnabled)
+    }
+
+    @Test
+    fun `clearing application data removes settings by design`() {
+        preferences.save(AppSettings(lowBatteryThreshold = 33, repeatIntervalSeconds = 14))
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        context.getSharedPreferences("aviso_bateria", Context.MODE_PRIVATE).edit().clear().commit()
+
+        val loaded = preferences.load()
+        assertEquals(20, loaded.lowBatteryThreshold)
+        assertEquals(5, loaded.repeatIntervalSeconds)
+    }
 }

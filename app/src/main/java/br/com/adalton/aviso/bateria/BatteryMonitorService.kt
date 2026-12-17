@@ -23,21 +23,26 @@ class BatteryMonitorService : Service() {
     private lateinit var speechManager: SpeechManager
     private var state = BatteryState()
     private var latestStartId = 0
+    private var batteryReceiverRegistered = false
+    private var latestSnapshot: BatterySnapshot? = null
 
     private val batteryReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == Intent.ACTION_POWER_CONNECTED ||
+                intent.action == Intent.ACTION_POWER_DISCONNECTED
+            ) {
+                refreshFromStickyBatteryIntent(context)
+                return
+            }
             if (intent.action != Intent.ACTION_BATTERY_CHANGED) return
-            val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
-            val scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, 100)
-            val snapshot = BatteryReadingParser.parse(
-                level,
-                scale,
-                intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0)
-            )
+            val snapshot = parseBatteryIntent(intent)
             if (snapshot == null) {
+                val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
+                val scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, 100)
                 Log.w(TAG, "Ignorando leitura inválida da bateria: level=$level scale=$scale")
                 return
             }
+            latestSnapshot = snapshot
 
             val settings = preferences.load()
             if (!settings.monitoringEnabled) return
@@ -63,6 +68,7 @@ class BatteryMonitorService : Service() {
                 putExtra(EXTRA_PERCENTAGE, snapshot.percentage)
                 putExtra(EXTRA_PLUGGED, snapshot.plugged)
             })
+            promoteForegroundWithSnapshot(snapshot)
         }
     }
 
@@ -85,13 +91,18 @@ class BatteryMonitorService : Service() {
         createNotificationChannel()
         promoteToForeground()
 
-        val filter = IntentFilter(Intent.ACTION_BATTERY_CHANGED)
+        val filter = IntentFilter().apply {
+            addAction(Intent.ACTION_BATTERY_CHANGED)
+            addAction(Intent.ACTION_POWER_CONNECTED)
+            addAction(Intent.ACTION_POWER_DISCONNECTED)
+        }
         if (Build.VERSION.SDK_INT >= 33) {
             registerReceiver(batteryReceiver, filter, RECEIVER_NOT_EXPORTED)
         } else {
             registerReceiver(batteryReceiver, filter)
         }
-        registerReceiver(null, filter)?.let { batteryReceiver.onReceive(this, it) }
+        batteryReceiverRegistered = true
+        refreshFromStickyBatteryIntent(this)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -121,8 +132,17 @@ class BatteryMonitorService : Service() {
     }
 
     override fun onDestroy() {
-        unregisterReceiver(batteryReceiver)
-        speechManager.shutdown()
+        if (batteryReceiverRegistered) {
+            try {
+                unregisterReceiver(batteryReceiver)
+            } catch (error: IllegalArgumentException) {
+                Log.w(TAG, "Receptor da bateria já havia sido removido.", error)
+            }
+            batteryReceiverRegistered = false
+        }
+        if (this::speechManager.isInitialized) {
+            speechManager.shutdown()
+        }
         super.onDestroy()
     }
 
@@ -134,8 +154,47 @@ class BatteryMonitorService : Service() {
         } else {
             0
         }
-        ServiceCompat.startForeground(this, NOTIFICATION_ID, notification(), type)
+        ServiceCompat.startForeground(
+            this,
+            NOTIFICATION_ID,
+            notification(latestSnapshot),
+            type
+        )
     }
+
+    private fun promoteForegroundWithSnapshot(snapshot: BatterySnapshot) {
+        latestSnapshot = snapshot
+        val type = if (Build.VERSION.SDK_INT >= 34) {
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+        } else {
+            0
+        }
+        ServiceCompat.startForeground(
+            this,
+            NOTIFICATION_ID,
+            notification(snapshot),
+            type
+        )
+    }
+
+    private fun refreshFromStickyBatteryIntent(context: Context) {
+        registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))?.let { intent ->
+            batteryReceiver.onReceive(context, intent)
+        }
+    }
+
+    private fun parseBatteryIntent(intent: Intent): BatterySnapshot? = BatteryReadingParser.parse(
+        intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1),
+        intent.getIntExtra(BatteryManager.EXTRA_SCALE, 100),
+        intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0),
+        intent.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE)
+            .takeIf { intent.hasExtra(BatteryManager.EXTRA_TEMPERATURE) },
+        intent.getIntExtra(BatteryManager.EXTRA_VOLTAGE, 0)
+            .takeIf { intent.hasExtra(BatteryManager.EXTRA_VOLTAGE) },
+        intent.getStringExtra(BatteryManager.EXTRA_TECHNOLOGY),
+        intent.getIntExtra(BatteryManager.EXTRA_STATUS, -1)
+            .takeIf { intent.hasExtra(BatteryManager.EXTRA_STATUS) }
+    )
 
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT < 26) return
@@ -150,7 +209,7 @@ class BatteryMonitorService : Service() {
         manager.createNotificationChannel(channel)
     }
 
-    private fun notification(): Notification {
+    private fun notification(snapshot: BatterySnapshot?): Notification {
         val activityIntent = Intent(this, MainActivity::class.java)
         val pendingIntent = PendingIntent.getActivity(
             this,
@@ -158,9 +217,18 @@ class BatteryMonitorService : Service() {
             activityIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
+        val contentText = snapshot?.let {
+            val stateText = when (it.status) {
+                BatteryManager.BATTERY_STATUS_FULL -> getString(R.string.fully_charged)
+                BatteryManager.BATTERY_STATUS_CHARGING -> getString(R.string.charging)
+                BatteryManager.BATTERY_STATUS_NOT_CHARGING -> getString(R.string.not_charging)
+                else -> getString(if (it.plugged) R.string.charging else R.string.discharging)
+            }
+            "${getString(R.string.battery_percent, it.percentage)} — $stateText"
+        } ?: getString(R.string.monitoring_notification)
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle(getString(R.string.app_name))
-            .setContentText(getString(R.string.monitoring_notification))
+            .setContentText(contentText)
             .setSmallIcon(R.drawable.ic_stat_battery)
             .setContentIntent(pendingIntent)
             .setOngoing(true)

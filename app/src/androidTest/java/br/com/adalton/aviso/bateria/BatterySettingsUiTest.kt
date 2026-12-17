@@ -184,9 +184,14 @@ class BatterySettingsUiTest {
     fun informationCenterDisplaysPersistedUpdateAndMonitoringState() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         AppPreferences(context).save(AppPreferences(context).load().copy(monitoringEnabled = false))
-        UpdatePreferences(context).recordCheck(UpdateCheckWorker.STATUS_NO_RELEASE, nowMillis = 10_000L)
         val scenario = ActivityScenario.launch(MainActivity::class.java)
         try {
+            scenario.onActivity {
+                UpdatePreferences(context).recordCheck(
+                    UpdateCheckWorker.STATUS_NO_RELEASE,
+                    nowMillis = 10_000L
+                )
+            }
             scrollIntoView(scenario, R.id.informationButton)
             onView(withId(R.id.informationButton)).perform(click())
             onView(withId(R.id.infoAppVersion)).check(matches(isDisplayed()))
@@ -228,4 +233,5 @@ class BatterySettingsUiTest {
             scrollView.scrollTo(0, desiredScroll)
         }
     }
+
 }

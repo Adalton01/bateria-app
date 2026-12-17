@@ -345,6 +345,9 @@ class MainActivity : AppCompatActivity() {
             getString(R.string.battery_percent_short, snapshot.percentage)
         binding.batteryProgress.contentDescription =
             getString(R.string.battery_gauge_accessibility, snapshot.percentage)
+        binding.batteryProgress.setIndicatorColor(
+            BatteryGaugeColors.colorForPercentage(snapshot.percentage)
+        )
         binding.batteryProgress.setProgressCompat(snapshot.percentage, true)
         val status = when (snapshot.status) {
             BatteryManager.BATTERY_STATUS_CHARGING -> R.string.charging
