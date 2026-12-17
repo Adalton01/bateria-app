@@ -55,10 +55,11 @@ internal class GitHubReleaseClient(
         val versionName = ReleaseVersion.normalize(tag)
         val assets = release.optJSONArray("assets")
             ?: throw IOException("O GitHub Release não contém assets.")
-        val apk = (0 until assets.length())
+        val apkAssets = (0 until assets.length())
             .map(assets::getJSONObject)
-            .firstOrNull { it.optString("name") == APK_ASSET_NAME }
-            ?: throw IOException("O GitHub Release não contém $APK_ASSET_NAME.")
+        val apk = apkAssets.firstOrNull { it.optString("name") == APK_ASSET_NAME }
+            ?: apkAssets.firstOrNull { it.optString("name").endsWith(".apk", ignoreCase = true) }
+            ?: throw IOException("O GitHub Release não contém um asset APK.")
         val digest = SHA256_PREFIX.find(apk.optString("digest"))
             ?.groupValues
             ?.get(1)

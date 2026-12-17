@@ -1,10 +1,12 @@
+import org.gradle.api.tasks.Copy
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
 
-val appVersionName = providers.gradleProperty("appVersionName").orElse("1.2.0").get()
-val appVersionCode = providers.gradleProperty("appVersionCode").orElse("1002000").get().toInt()
+val appVersionName = providers.gradleProperty("appVersionName").orElse("1.2.1").get()
+val appVersionCode = providers.gradleProperty("appVersionCode").orElse("1002001").get().toInt()
 val releaseStoreFile = providers.environmentVariable("RELEASE_KEYSTORE_PATH").orNull
 val releaseStorePassword = providers.environmentVariable("RELEASE_STORE_PASSWORD").orNull
 val releaseKeyAlias = providers.environmentVariable("RELEASE_KEY_ALIAS").orNull
@@ -75,6 +77,13 @@ android {
     testOptions {
         unitTests.isIncludeAndroidResources = true
     }
+}
+
+tasks.register<Copy>("copyReleaseApk") {
+    dependsOn("assembleRelease")
+    from(layout.buildDirectory.file("outputs/apk/release/app-release.apk"))
+    into(layout.buildDirectory.dir("outputs/canonical/release"))
+    rename { "bateria-app.apk" }
 }
 
 kotlin {

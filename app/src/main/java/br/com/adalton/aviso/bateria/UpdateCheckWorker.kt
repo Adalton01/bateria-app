@@ -49,7 +49,7 @@ internal class UpdateCheckWorker(
         } catch (error: IOException) {
             Log.w(TAG, "Não foi possível verificar GitHub Releases.", error)
             UpdatePreferences(applicationContext).recordCheck(STATUS_ERROR)
-            sendStatus(STATUS_ERROR, isManual)
+            sendStatus(STATUS_ERROR, isManual, error.message)
             Result.success()
         }
     }
@@ -69,11 +69,18 @@ internal class UpdateCheckWorker(
             ?: throw IOException("Não foi possível determinar a versão instalada.")
     }
 
-    private fun sendStatus(status: String, isManual: Boolean) {
+    private fun sendStatus(
+        status: String,
+        isManual: Boolean,
+        errorMessage: String? = null
+    ) {
         val intent = Intent(ACTION_CHECK_COMPLETE)
             .setPackage(applicationContext.packageName)
             .putExtra(EXTRA_STATUS, status)
             .putExtra(EXTRA_IS_MANUAL, isManual)
+        if (!errorMessage.isNullOrBlank()) {
+            intent.putExtra(EXTRA_ERROR_MESSAGE, errorMessage.take(MAX_ERROR_MESSAGE_LENGTH))
+        }
         applicationContext.sendBroadcast(intent)
     }
 
@@ -82,11 +89,13 @@ internal class UpdateCheckWorker(
             "br.com.adalton.aviso.bateria.action.UPDATE_CHECK_COMPLETE"
         const val EXTRA_STATUS = "status"
         const val EXTRA_IS_MANUAL = "is_manual"
+        const val EXTRA_ERROR_MESSAGE = "error_message"
         const val STATUS_AVAILABLE = "available"
         const val STATUS_NONE = "none"
         const val STATUS_NO_RELEASE = "no_release"
         const val STATUS_ERROR = "error"
         const val KEY_IS_MANUAL = "is_manual"
+        private const val MAX_ERROR_MESSAGE_LENGTH = 200
 
         private const val TAG = "UpdateCheckWorker"
     }

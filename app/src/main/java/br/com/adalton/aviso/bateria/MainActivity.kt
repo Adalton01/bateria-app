@@ -122,11 +122,17 @@ class MainActivity : AppCompatActivity() {
                     ).show()
                 }
                 UpdateCheckWorker.STATUS_ERROR -> {
-                    if (isManual) Toast.makeText(
-                        context,
-                        R.string.update_check_failed,
-                        Toast.LENGTH_LONG
-                    ).show()
+                    if (isManual) {
+                        val detail = intent.getStringExtra(
+                            UpdateCheckWorker.EXTRA_ERROR_MESSAGE
+                        )
+                        val message = if (detail.isNullOrBlank()) {
+                            getString(R.string.update_check_failed)
+                        } else {
+                            getString(R.string.update_check_failed_detail, detail)
+                        }
+                        Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                    }
                 }
             }
             binding.checkUpdatesButton.isEnabled = true

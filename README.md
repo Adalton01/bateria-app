@@ -68,7 +68,7 @@ Os comandos de build podem criar artefatos temporários em `app/build/`.
 
 ## Atualização e distribuição
 
-O aplicativo consulta `https://api.github.com/repos/Adalton01/bateria-app/releases/latest` ao abrir e agenda uma verificação periódica diária. Um Release estável deve conter o asset `bateria-app.apk` e o GitHub deve fornecer o digest SHA-256 do asset. O link direto, após existir um Release público, será:
+O aplicativo consulta `https://api.github.com/repos/Adalton01/bateria-app/releases/latest` ao abrir e agenda uma verificação periódica diária. Novos Releases estáveis devem anexar o asset `bateria-app.apk`; o GitHub deve fornecer o digest SHA-256 do asset. Para compatibilidade com Releases antigos, o atualizador também reconhece APKs com nomes versionados. O link permanente de download é:
 
 `https://github.com/Adalton01/bateria-app/releases/latest/download/bateria-app.apk`
 
@@ -91,7 +91,7 @@ O receptor de boot tenta iniciar o monitoramento se a preferência estiver ativa
 
 O workflow [`release.yml`](.github/workflows/release.yml) é acionado ao enviar uma tag `vMAJOR.MINOR.PATCH`, valida que o `versionCode` calculado cresce em relação às tags semânticas existentes, constrói o APK assinado, verifica a assinatura e cria um GitHub Release anexando `bateria-app.apk`. A fórmula é `MAJOR * 1000000 + MINOR * 1000 + PATCH`; cada componente deve estar entre 0 e 999.
 
-**A chave de produção foi criada e está armazenada fora do repositório.** Nunca adicione a keystore, cópias de recuperação ou senhas ao Git. Não distribua um APK Release construído sem assinatura de produção. Para assinar localmente, forneça as variáveis de ambiente `RELEASE_KEYSTORE_PATH`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS` e `RELEASE_KEY_PASSWORD` antes de executar `.\gradlew.bat :app:assembleRelease`. Para o workflow, configure os Secrets do repositório `RELEASE_KEYSTORE_BASE64`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS` e `RELEASE_KEY_PASSWORD`. `RELEASE_KEYSTORE_BASE64` deve conter a codificação Base64 da keystore de produção; não gere uma chave substituta para atualizações destinadas aos mesmos usuários. O workflow só poderá gerar o asset público depois que esses Secrets estiverem configurados e uma Release for concluída com sucesso.
+**A chave de produção foi criada e está armazenada fora do repositório.** Nunca adicione a keystore, cópias de recuperação ou senhas ao Git. Não distribua um APK Release construído sem assinatura de produção. Para gerar localmente o APK assinado com o nome canônico, forneça as variáveis de ambiente `RELEASE_KEYSTORE_PATH`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS` e `RELEASE_KEY_PASSWORD` antes de executar `.\gradlew.bat :app:copyReleaseApk`. O artefato será criado em `app/build/outputs/canonical/release/bateria-app.apk`, separado dos outputs gerenciados pelo Android Gradle Plugin. Para o workflow, configure os Secrets do repositório `RELEASE_KEYSTORE_BASE64`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS` e `RELEASE_KEY_PASSWORD`. `RELEASE_KEYSTORE_BASE64` deve conter a codificação Base64 da keystore de produção; não gere uma chave substituta para atualizações destinadas aos mesmos usuários. O workflow só poderá gerar o asset público depois que esses Secrets estiverem configurados e uma Release for concluída com sucesso.
 
 ### Backup e recuperação da assinatura
 

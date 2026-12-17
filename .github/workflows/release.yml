@@ -93,14 +93,14 @@ jobs:
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: |
-          bash ./gradlew --no-daemon :app:assembleRelease \
+          bash ./gradlew --no-daemon :app:copyReleaseApk \
             -PappVersionName="${{ steps.release.outputs.version_name }}" \
             -PappVersionCode="${{ steps.release.outputs.version_code }}"
 
       - name: Verify signature and prepare asset
         run: |
           set -euo pipefail
-          apk="app/build/outputs/apk/release/app-release.apk"
+          apk="app/build/outputs/canonical/release/bateria-app.apk"
           test -s "$apk"
           apksigner_path="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
           test -n "$apksigner_path"
@@ -111,6 +111,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
+          apk_sha256="$(sha256sum "$RUNNER_TEMP/bateria-app.apk" | awk '{print $1}')"
+          generated_notes="$(gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" \
+            -f tag_name="$GITHUB_REF_NAME" --jq .body)"
+          {
+            printf '%s\n\n' "$generated_notes"
+            printf 'SHA-256 (`bateria-app.apk`): `%s`\n' "$apk_sha256"
+          } > "$RUNNER_TEMP/release-notes.md"
           gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/bateria-app.apk" \
             --title "Aviso de Bateria ${{ steps.release.outputs.version_name }}" \
-            --generate-notes
+            --notes-file "$RUNNER_TEMP/release-notes.md" \
+            --latest

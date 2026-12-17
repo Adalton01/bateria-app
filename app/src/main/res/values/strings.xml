@@ -98,7 +98,8 @@
     <string name="update_checking">Verificando atualizações…</string>
     <string name="update_no_update">Você já está usando a versão mais recente.</string>
     <string name="update_no_release">Nenhum Release público foi encontrado. A atualização ficará disponível após a primeira publicação.</string>
-    <string name="update_check_failed">Não foi possível verificar atualizações. Tente novamente quando estiver online.</string>
+    <string name="update_check_failed">Não foi possível verificar a atualização. Consulte a Central de informações para ver o resultado.</string>
+    <string name="update_check_failed_detail">Falha ao consultar o GitHub: %1$s</string>
     <string name="update_download_title">Baixando atualização</string>
     <string name="update_download_progress">%1$d%% baixado</string>
     <string name="update_download_indeterminate">Baixando APK…</string>

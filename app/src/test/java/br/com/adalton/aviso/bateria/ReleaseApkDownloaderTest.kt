@@ -5,6 +5,7 @@ import android.content.ContextWrapper
 import androidx.test.core.app.ApplicationProvider
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.SocketPolicy
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
@@ -99,6 +100,33 @@ class ReleaseApkDownloaderTest {
             val updateDirectory = File(temporaryFolder.root, "updates")
             assertFalse(File(updateDirectory, "1.2.0.apk.part").exists())
             assertFalse(File(updateDirectory, "bateria-app-1.2.0.apk").exists())
+        }
+    }
+
+    @Test
+    fun `interrupted response removes partial APK`() {
+        MockWebServer().use { server ->
+            server.start()
+            server.enqueue(
+                MockResponse()
+                    .setBody(okio.Buffer().write(ByteArray(64 * 1024) { 0x3A }))
+                    .setSocketPolicy(SocketPolicy.DISCONNECT_DURING_RESPONSE_BODY)
+            )
+
+            assertThrows(IOException::class.java) {
+                ReleaseApkDownloader(testContext()).download(
+                    PublishedRelease(
+                        "v1.2.1",
+                        "1.2.1",
+                        localUrl(server.port, "/bateria-app.apk"),
+                        "a".repeat(64)
+                    )
+                )
+            }
+
+            val updateDirectory = File(temporaryFolder.root, "updates")
+            assertFalse(File(updateDirectory, "1.2.1.apk.part").exists())
+            assertFalse(File(updateDirectory, "bateria-app-1.2.1.apk").exists())
         }
     }
 
